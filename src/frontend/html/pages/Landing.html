@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>AbsoluteJS - Multi-Engine Analytics</title>
+		<meta
+			name="description"
+			content="Real-time analytics dashboards powered by React, Vue, Svelte, and HTMX - all from one server"
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/assets/ico/favicon.ico" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300..800&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" type="text/css" href="../styles/landing.css" />
+	</head>
+	<body>
+		<header class="landing-header">
+			<a href="/" class="logo-link">AbsoluteJS</a>
+			<span class="tagline">Multi-Engine Analytics</span>
+		</header>
+
+		<main class="landing-main">
+			<section class="hero">
+				<h1>Rendering engine is a <em>route-level</em> decision</h1>
+				<p class="hero-sub">
+					Four dashboards. Four frameworks. One backend. Identical
+					real-time data. Compare how React 19, Vue 3, Svelte 5, and
+					HTMX/SSE handle high-frequency updates.
+				</p>
+			</section>
+
+			<section class="engine-grid">
+				<a href="/dashboard/react" class="engine-card react">
+					<div class="engine-icon">R</div>
+					<h2>React 19</h2>
+					<p>
+						useState + useEffect + useRef with SSR hydration. See
+						how React's reconciler handles rapid state updates.
+					</p>
+					<span class="engine-tag">WebSocket + Canvas</span>
+				</a>
+
+				<a href="/dashboard/vue" class="engine-card vue">
+					<div class="engine-icon">V</div>
+					<h2>Vue 3</h2>
+					<p>
+						Composition API with ref/shallowRef and watch. Observe
+						Vue's fine-grained reactivity in action.
+					</p>
+					<span class="engine-tag">WebSocket + Canvas</span>
+				</a>
+
+				<a href="/dashboard/svelte" class="engine-card svelte">
+					<div class="engine-icon">S</div>
+					<h2>Svelte 5</h2>
+					<p>
+						Runes ($state, $effect) with compile-time reactivity.
+						Minimal runtime overhead under stress.
+					</p>
+					<span class="engine-tag">WebSocket + Canvas</span>
+				</a>
+
+				<a href="/dashboard/server" class="engine-card htmx">
+					<div class="engine-icon">H</div>
+					<h2>HTMX + SSE</h2>
+					<p>
+						Server-Sent Events push HTML fragments. Charts via
+						vanilla JS. Zero client framework needed.
+					</p>
+					<span class="engine-tag">SSE + REST</span>
+				</a>
+			</section>
+
+			<section class="observe-section">
+				<h2>What to observe</h2>
+				<ul>
+					<li>
+						<strong>FPS under load</strong> &mdash; Increase the
+						update rate to 5000/sec and watch each engine's frame
+						rate
+					</li>
+					<li>
+						<strong>Render duration</strong> &mdash; How long each
+						framework takes to process a single update
+					</li>
+					<li>
+						<strong>Memory footprint</strong> &mdash; Heap usage
+						over time with identical data volume
+					</li>
+					<li>
+						<strong>Update latency</strong> &mdash; Time from
+						WebSocket message to screen paint
+					</li>
+				</ul>
+			</section>
+
+			<section class="arch-section">
+				<h2>Architecture</h2>
+				<div class="arch-grid">
+					<div class="arch-item">
+						<h3>Shared Backend</h3>
+						<p>
+							Elysia server with WebSocket and SSE endpoints.
+							Smooth random-walk metric generation.
+						</p>
+					</div>
+					<div class="arch-item">
+						<h3>uPlot Charts</h3>
+						<p>
+							~35KB Canvas-based charting. Identical instances
+							across all frameworks for fair comparison.
+						</p>
+					</div>
+					<div class="arch-item">
+						<h3>Shared Types</h3>
+						<p>
+							TypeScript types, client abstractions, and
+							performance monitoring shared across all engines.
+						</p>
+					</div>
+					<div class="arch-item">
+						<h3>AbsoluteJS</h3>
+						<p>
+							Multi-engine SSR framework. Each route picks its own
+							rendering engine at the route level.
+						</p>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="landing-footer">
+			<p>
+				Built with
+				<a href="https://absolutejs.com" target="_blank">AbsoluteJS</a>
+			</p>
+		</footer>
+
+		<script src="../scripts/landing.ts"></script>
+	</body>
+</html>

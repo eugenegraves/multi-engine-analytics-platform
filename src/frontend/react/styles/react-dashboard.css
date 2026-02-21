@@ -1,0 +1,6 @@
+@import '../../styles/dashboard.css';
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300..800&display=swap');
+
+.u-over {
+	cursor: crosshair !important;
+}

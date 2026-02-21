@@ -1,0 +1,2008 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>AbsoluteJS - Multi-Engine Analytics</title>
+		<meta
+			name="description"
+			content="Real-time analytics dashboards powered by React, Vue, Svelte, and HTMX - all from one server"
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/assets/ico/favicon.ico" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300..800&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" type="text/css" href="/assets/css/landing.38he6d77.css" />
+	</head>
+	<body>
+		<header class="landing-header">
+			<a href="/" class="logo-link">AbsoluteJS</a>
+			<span class="tagline">Multi-Engine Analytics</span>
+		</header>
+
+		<main class="landing-main">
+			<section class="hero">
+				<h1>Rendering engine is a <em>route-level</em> decision</h1>
+				<p class="hero-sub">
+					Four dashboards. Four frameworks. One backend. Identical
+					real-time data. Compare how React 19, Vue 3, Svelte 5, and
+					HTMX/SSE handle high-frequency updates.
+				</p>
+			</section>
+
+			<section class="engine-grid">
+				<a href="/dashboard/react" class="engine-card react">
+					<div class="engine-icon">R</div>
+					<h2>React 19</h2>
+					<p>
+						useState + useEffect + useRef with SSR hydration. See
+						how React's reconciler handles rapid state updates.
+					</p>
+					<span class="engine-tag">WebSocket + Canvas</span>
+				</a>
+
+				<a href="/dashboard/vue" class="engine-card vue">
+					<div class="engine-icon">V</div>
+					<h2>Vue 3</h2>
+					<p>
+						Composition API with ref/shallowRef and watch. Observe
+						Vue's fine-grained reactivity in action.
+					</p>
+					<span class="engine-tag">WebSocket + Canvas</span>
+				</a>
+
+				<a href="/dashboard/svelte" class="engine-card svelte">
+					<div class="engine-icon">S</div>
+					<h2>Svelte 5</h2>
+					<p>
+						Runes ($state, $effect) with compile-time reactivity.
+						Minimal runtime overhead under stress.
+					</p>
+					<span class="engine-tag">WebSocket + Canvas</span>
+				</a>
+
+				<a href="/dashboard/server" class="engine-card htmx">
+					<div class="engine-icon">H</div>
+					<h2>HTMX + SSE</h2>
+					<p>
+						Server-Sent Events push HTML fragments. Charts via
+						vanilla JS. Zero client framework needed.
+					</p>
+					<span class="engine-tag">SSE + REST</span>
+				</a>
+			</section>
+
+			<section class="observe-section">
+				<h2>What to observe</h2>
+				<ul>
+					<li>
+						<strong>FPS under load</strong> &mdash; Increase the
+						update rate to 5000/sec and watch each engine's frame
+						rate
+					</li>
+					<li>
+						<strong>Render duration</strong> &mdash; How long each
+						framework takes to process a single update
+					</li>
+					<li>
+						<strong>Memory footprint</strong> &mdash; Heap usage
+						over time with identical data volume
+					</li>
+					<li>
+						<strong>Update latency</strong> &mdash; Time from
+						WebSocket message to screen paint
+					</li>
+				</ul>
+			</section>
+
+			<section class="arch-section">
+				<h2>Architecture</h2>
+				<div class="arch-grid">
+					<div class="arch-item">
+						<h3>Shared Backend</h3>
+						<p>
+							Elysia server with WebSocket and SSE endpoints.
+							Smooth random-walk metric generation.
+						</p>
+					</div>
+					<div class="arch-item">
+						<h3>uPlot Charts</h3>
+						<p>
+							~35KB Canvas-based charting. Identical instances
+							across all frameworks for fair comparison.
+						</p>
+					</div>
+					<div class="arch-item">
+						<h3>Shared Types</h3>
+						<p>
+							TypeScript types, client abstractions, and
+							performance monitoring shared across all engines.
+						</p>
+					</div>
+					<div class="arch-item">
+						<h3>AbsoluteJS</h3>
+						<p>
+							Multi-engine SSR framework. Each route picks its own
+							rendering engine at the route level.
+						</p>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="landing-footer">
+			<p>
+				Built with
+				<a href="https://absolutejs.com" target="_blank">AbsoluteJS</a>
+			</p>
+		</footer>
+
+		<script src="/html/scripts/landing.8sj4wdxz.js" type="module"></script>
+	<script>window.__HMR_FRAMEWORK__="html";</script><script data-hmr-client>(() => {
+  // node_modules/@absolutejs/absolute/types/client.ts
+  var hmrState = {
+    isConnected: false,
+    isFirstHMRUpdate: true,
+    isHMRUpdating: false,
+    pingInterval: null,
+    reconnectTimeout: null
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/frameworkDetect.ts
+  var detectCurrentFramework = () => {
+    if (window.__HMR_FRAMEWORK__)
+      return window.__HMR_FRAMEWORK__;
+    const path = window.location.pathname;
+    if (path === "/vue" || path.startsWith("/vue/"))
+      return "vue";
+    if (path === "/svelte" || path.startsWith("/svelte/"))
+      return "svelte";
+    if (path === "/htmx" || path.startsWith("/htmx/"))
+      return "htmx";
+    if (path === "/html" || path.startsWith("/html/"))
+      return "html";
+    if (path === "/")
+      return "html";
+    if (path === "/react" || path.startsWith("/react/"))
+      return "react";
+    if (window.__REACT_ROOT__)
+      return "react";
+    return null;
+  };
+  var getComponentNameFromPath = (filePath) => {
+    if (!filePath)
+      return null;
+    const parts = filePath.replace(/\\/g, "/").split("/");
+    const fileName = parts[parts.length - 1] || "";
+    const baseName = fileName.replace(/\.(tsx?|jsx?|vue|svelte|html)$/, "");
+    return baseName.split(/[-_]/).map(function(word) {
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }).join("");
+  };
+  var findIndexPath = (manifest, sourceFile, framework) => {
+    if (!manifest)
+      return null;
+    if (sourceFile) {
+      const componentName = getComponentNameFromPath(sourceFile);
+      if (componentName) {
+        const indexKey = componentName + "Index";
+        if (manifest[indexKey])
+          return manifest[indexKey];
+      }
+    }
+    const frameworkPatterns = {
+      react: /react/i,
+      svelte: /svelte/i,
+      vue: /vue/i
+    };
+    const pattern = frameworkPatterns[framework];
+    for (const key in manifest) {
+      if (key.endsWith("Index") && (!pattern || pattern.test(key) || manifest[key].includes("/" + framework + "/"))) {
+        return manifest[key];
+      }
+    }
+    return null;
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/errorOverlay.ts
+  var errorOverlayElement = null;
+  var currentOverlayKind = null;
+  var frameworkLabels = {
+    angular: "Angular",
+    assets: "Assets",
+    html: "HTML",
+    htmx: "HTMX",
+    react: "React",
+    svelte: "Svelte",
+    unknown: "Unknown",
+    vue: "Vue"
+  };
+  var frameworkColors = {
+    angular: "#dd0031",
+    assets: "#563d7c",
+    html: "#e34c26",
+    htmx: "#1a365d",
+    react: "#61dafb",
+    svelte: "#ff3e00",
+    unknown: "#94a3b8",
+    vue: "#42b883"
+  };
+  var removeOverlayElement = () => {
+    if (errorOverlayElement && errorOverlayElement.parentNode) {
+      errorOverlayElement.parentNode.removeChild(errorOverlayElement);
+    }
+    errorOverlayElement = null;
+    currentOverlayKind = null;
+  };
+  var hideErrorOverlay = () => {
+    const elm = errorOverlayElement;
+    if (!elm || !elm.parentNode) {
+      removeOverlayElement();
+      return;
+    }
+    elm.style.transition = "opacity 150ms ease-out";
+    elm.style.opacity = "0";
+    errorOverlayElement = null;
+    currentOverlayKind = null;
+    setTimeout(() => {
+      if (elm.parentNode)
+        elm.parentNode.removeChild(elm);
+    }, 150);
+  };
+  var isRuntimeErrorOverlay = () => currentOverlayKind === "runtime";
+  var showErrorOverlay = (opts) => {
+    const message = opts.message || "Build failed";
+    const file = opts.file;
+    const line = opts.line;
+    const column = opts.column;
+    const lineText = opts.lineText;
+    const framework = (opts.framework || "unknown").toLowerCase();
+    const frameworkLabel = frameworkLabels[framework] || framework;
+    const accent = frameworkColors[framework] || "#94a3b8";
+    removeOverlayElement();
+    currentOverlayKind = opts.kind || "compilation";
+    const overlay = document.createElement("div");
+    overlay.id = "absolutejs-error-overlay";
+    overlay.setAttribute("data-hmr-overlay", "true");
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:linear-gradient(135deg,rgba(15,23,42,0.98) 0%,rgba(30,41,59,0.98) 100%);backdrop-filter:blur(12px);color:#e2e8f0;font-family:"JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:14px;line-height:1.6;overflow:auto;padding:32px;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;';
+    const card = document.createElement("div");
+    card.style.cssText = "max-width:720px;width:100%;background:rgba(30,41,59,0.6);border:1px solid rgba(71,85,105,0.5);border-radius:16px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.05);overflow:hidden;";
+    const header = document.createElement("div");
+    header.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:rgba(15,23,42,0.5);border-bottom:1px solid rgba(71,85,105,0.4);";
+    header.innerHTML = '<div style="display:flex;align-items:center;gap:12px;"><span style="font-weight:700;font-size:20px;color:#fff;letter-spacing:-0.02em;">AbsoluteJS</span><span style="padding:5px 10px;border-radius:8px;font-size:12px;font-weight:600;background:' + accent + ';color:#fff;opacity:0.95;box-shadow:0 2px 4px rgba(0,0,0,0.2);">' + frameworkLabel + '</span></div><span style="color:#94a3b8;font-size:13px;font-weight:500;">' + (opts.kind === "runtime" ? "Runtime Error" : "Compilation Error") + "</span>";
+    card.appendChild(header);
+    const content = document.createElement("div");
+    content.style.cssText = "padding:24px;";
+    const errorSection = document.createElement("div");
+    errorSection.style.cssText = "margin-bottom:20px;";
+    const errorLabel = document.createElement("div");
+    errorLabel.style.cssText = "font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:8px;";
+    errorLabel.textContent = "What went wrong";
+    errorSection.appendChild(errorLabel);
+    const msgEl = document.createElement("pre");
+    msgEl.style.cssText = "margin:0;padding:16px 20px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:#fca5a5;font-size:13px;line-height:1.5;";
+    msgEl.textContent = message;
+    errorSection.appendChild(msgEl);
+    content.appendChild(errorSection);
+    if (file || line != null || column != null || lineText) {
+      const locSection = document.createElement("div");
+      locSection.style.cssText = "margin-bottom:20px;";
+      const locLabel = document.createElement("div");
+      locLabel.style.cssText = "font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:8px;";
+      locLabel.textContent = "Where";
+      locSection.appendChild(locLabel);
+      const locParts = [];
+      if (file)
+        locParts.push(file);
+      if (line != null)
+        locParts.push(String(line));
+      if (column != null)
+        locParts.push(String(column));
+      const loc = locParts.join(":") || "Unknown location";
+      const locEl = document.createElement("div");
+      locEl.style.cssText = "padding:12px 20px;background:rgba(71,85,105,0.3);border-radius:10px;border:1px solid rgba(71,85,105,0.4);color:#cbd5e1;font-size:13px;";
+      locEl.textContent = loc;
+      locSection.appendChild(locEl);
+      if (lineText) {
+        const codeBlock = document.createElement("pre");
+        codeBlock.style.cssText = "margin:8px 0 0;padding:14px 20px;background:rgba(15,23,42,0.8);border-radius:10px;border:1px solid rgba(71,85,105,0.4);color:#94a3b8;font-size:13px;overflow-x:auto;white-space:pre;";
+        codeBlock.textContent = lineText;
+        locSection.appendChild(codeBlock);
+      }
+      content.appendChild(locSection);
+    }
+    const footer = document.createElement("div");
+    footer.style.cssText = "display:flex;justify-content:flex-end;padding-top:8px;";
+    const dismiss = document.createElement("button");
+    dismiss.textContent = "Dismiss";
+    dismiss.style.cssText = "padding:10px 20px;background:" + accent + ";color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2);transition:opacity 0.15s,transform 0.15s;";
+    dismiss.onmouseover = function() {
+      dismiss.style.opacity = "0.9";
+      dismiss.style.transform = "translateY(-1px)";
+    };
+    dismiss.onmouseout = function() {
+      dismiss.style.opacity = "1";
+      dismiss.style.transform = "translateY(0)";
+    };
+    dismiss.onclick = hideErrorOverlay;
+    footer.appendChild(dismiss);
+    content.appendChild(footer);
+    card.appendChild(content);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+    errorOverlayElement = overlay;
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/handlers/react.ts
+  var handleReactUpdate = (message) => {
+    const currentFramework = detectCurrentFramework();
+    if (currentFramework !== "react")
+      return;
+    const hasComponentChanges = message.data.hasComponentChanges !== false;
+    const hasCSSChanges = message.data.hasCSSChanges === true;
+    const cssPath = message.data.manifest && message.data.manifest.ReactExampleCSS;
+    if (!hasComponentChanges && hasCSSChanges && cssPath) {
+      reloadReactCSS(cssPath);
+      return;
+    }
+    const win = window;
+    const componentKey = win.__REACT_COMPONENT_KEY__;
+    const newUrl = componentKey && message.data.manifest?.[componentKey];
+    const refreshRuntime = win.$RefreshRuntime$;
+    if (newUrl && refreshRuntime) {
+      import(newUrl + "?t=" + Date.now()).then(() => {
+        refreshRuntime.performReactRefresh();
+        if (window.__ERROR_BOUNDARY__) {
+          window.__ERROR_BOUNDARY__.reset();
+        } else {
+          hideErrorOverlay();
+        }
+      }).catch((err) => {
+        console.warn("[HMR] React Fast Refresh failed, falling back to reload:", err);
+        window.location.reload();
+      });
+      return;
+    }
+    window.location.reload();
+  };
+  var reloadReactCSS = (cssPath) => {
+    const existingCSSLinks = document.head.querySelectorAll('link[rel="stylesheet"]');
+    existingCSSLinks.forEach(function(link) {
+      const href = link.getAttribute("href");
+      if (href) {
+        const hrefBase = href.split("?")[0].split("/").pop() || "";
+        const cssPathBase = cssPath.split("?")[0].split("/").pop() || "";
+        if (hrefBase === cssPathBase || href.includes("react-example") || cssPathBase.includes(hrefBase)) {
+          const newHref = cssPath + (cssPath.includes("?") ? "&" : "?") + "t=" + Date.now();
+          link.href = newHref;
+        }
+      }
+    });
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/domDiff.ts
+  var getElementKey = (el, index) => {
+    if (el.nodeType !== Node.ELEMENT_NODE)
+      return "text_" + index;
+    const element = el;
+    if (element.id)
+      return "id_" + element.id;
+    if (element.hasAttribute("data-key"))
+      return "key_" + element.getAttribute("data-key");
+    return "tag_" + element.tagName + "_" + index;
+  };
+  var updateElementAttributes = (oldEl, newEl) => {
+    const newAttrs = Array.from(newEl.attributes);
+    const oldAttrs = Array.from(oldEl.attributes);
+    const runtimeAttrs = ["data-hmr-listeners-attached"];
+    oldAttrs.forEach(function(oldAttr) {
+      if (!newEl.hasAttribute(oldAttr.name) && runtimeAttrs.indexOf(oldAttr.name) === -1) {
+        oldEl.removeAttribute(oldAttr.name);
+      }
+    });
+    newAttrs.forEach(function(newAttr) {
+      if (runtimeAttrs.indexOf(newAttr.name) !== -1 && oldEl.hasAttribute(newAttr.name)) {
+        return;
+      }
+      const oldValue = oldEl.getAttribute(newAttr.name);
+      if (oldValue !== newAttr.value) {
+        oldEl.setAttribute(newAttr.name, newAttr.value);
+      }
+    });
+  };
+  var updateTextNode = (oldNode, newNode) => {
+    if (oldNode.nodeValue !== newNode.nodeValue) {
+      oldNode.nodeValue = newNode.nodeValue;
+    }
+  };
+  var matchChildren = (oldChildren, newChildren) => {
+    const oldMap = new Map;
+    const newMap = new Map;
+    oldChildren.forEach(function(child, idx) {
+      const key = getElementKey(child, idx);
+      if (!oldMap.has(key)) {
+        oldMap.set(key, []);
+      }
+      oldMap.get(key).push({ index: idx, node: child });
+    });
+    newChildren.forEach(function(child, idx) {
+      const key = getElementKey(child, idx);
+      if (!newMap.has(key)) {
+        newMap.set(key, []);
+      }
+      newMap.get(key).push({ index: idx, node: child });
+    });
+    return { newMap, oldMap };
+  };
+  var isHMRScript = (el) => {
+    return el.nodeType === Node.ELEMENT_NODE && el.hasAttribute && el.hasAttribute("data-hmr-client");
+  };
+  var isHMRPreserved = (el) => {
+    return isHMRScript(el) || el.nodeType === Node.ELEMENT_NODE && el.hasAttribute && el.hasAttribute("data-hmr-overlay");
+  };
+  var patchNode = (oldNode, newNode) => {
+    if (oldNode.nodeType === Node.TEXT_NODE && newNode.nodeType === Node.TEXT_NODE) {
+      updateTextNode(oldNode, newNode);
+      return;
+    }
+    if (oldNode.nodeType === Node.ELEMENT_NODE && newNode.nodeType === Node.ELEMENT_NODE) {
+      const oldEl = oldNode;
+      const newEl = newNode;
+      if (oldEl.tagName !== newEl.tagName) {
+        const clone = newEl.cloneNode(true);
+        oldEl.replaceWith(clone);
+        return;
+      }
+      updateElementAttributes(oldEl, newEl);
+      const oldChildren = Array.from(oldNode.childNodes);
+      const newChildren = Array.from(newNode.childNodes);
+      const oldChildrenFiltered = oldChildren.filter(function(child) {
+        return !isHMRScript(child) && !(child.nodeType === Node.ELEMENT_NODE && child.tagName === "SCRIPT");
+      });
+      const newChildrenFiltered = newChildren.filter(function(child) {
+        return !isHMRScript(child) && !(child.nodeType === Node.ELEMENT_NODE && child.tagName === "SCRIPT");
+      });
+      const { oldMap } = matchChildren(oldChildrenFiltered, newChildrenFiltered);
+      const matchedOld = new Set;
+      newChildrenFiltered.forEach(function(newChild, newIndex) {
+        const newKey = getElementKey(newChild, newIndex);
+        const oldMatches = oldMap.get(newKey) || [];
+        if (oldMatches.length > 0) {
+          let bestMatch = null;
+          for (let idx = 0;idx < oldMatches.length; idx++) {
+            if (!matchedOld.has(oldMatches[idx].node)) {
+              bestMatch = oldMatches[idx];
+              break;
+            }
+          }
+          if (!bestMatch && oldMatches.length > 0) {
+            bestMatch = oldMatches[0];
+          }
+          if (bestMatch && !matchedOld.has(bestMatch.node)) {
+            matchedOld.add(bestMatch.node);
+            patchNode(bestMatch.node, newChild);
+          } else if (oldMatches.length > 0) {
+            const clone = newChild.cloneNode(true);
+            oldNode.insertBefore(clone, oldChildrenFiltered[newIndex] || null);
+          }
+        } else {
+          const clone = newChild.cloneNode(true);
+          oldNode.insertBefore(clone, oldChildrenFiltered[newIndex] || null);
+        }
+      });
+      oldChildrenFiltered.forEach(function(oldChild) {
+        if (!matchedOld.has(oldChild) && !isHMRPreserved(oldChild)) {
+          oldChild.remove();
+        }
+      });
+    }
+  };
+  var patchDOMInPlace = (oldContainer, newHTML) => {
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = newHTML;
+    const newContainer = tempDiv;
+    const oldChildren = Array.from(oldContainer.childNodes);
+    const newChildren = Array.from(newContainer.childNodes);
+    const oldChildrenFiltered = oldChildren.filter(function(child) {
+      return !(child.nodeType === Node.ELEMENT_NODE && child.tagName === "SCRIPT" && !child.hasAttribute("data-hmr-client"));
+    });
+    const newChildrenFiltered = newChildren.filter(function(child) {
+      return !(child.nodeType === Node.ELEMENT_NODE && child.tagName === "SCRIPT");
+    });
+    const { oldMap } = matchChildren(oldChildrenFiltered, newChildrenFiltered);
+    const matchedOld = new Set;
+    newChildrenFiltered.forEach(function(newChild, newIndex) {
+      const newKey = getElementKey(newChild, newIndex);
+      const oldMatches = oldMap.get(newKey) || [];
+      if (oldMatches.length > 0) {
+        let bestMatch = null;
+        for (let idx = 0;idx < oldMatches.length; idx++) {
+          if (!matchedOld.has(oldMatches[idx].node)) {
+            bestMatch = oldMatches[idx];
+            break;
+          }
+        }
+        if (!bestMatch && oldMatches.length > 0) {
+          bestMatch = oldMatches[0];
+        }
+        if (bestMatch && !matchedOld.has(bestMatch.node)) {
+          matchedOld.add(bestMatch.node);
+          patchNode(bestMatch.node, newChild);
+        } else {
+          const clone = newChild.cloneNode(true);
+          oldContainer.insertBefore(clone, oldChildrenFiltered[newIndex] || null);
+        }
+      } else {
+        const clone = newChild.cloneNode(true);
+        oldContainer.insertBefore(clone, oldChildrenFiltered[newIndex] || null);
+      }
+    });
+    oldChildrenFiltered.forEach(function(oldChild) {
+      if (!matchedOld.has(oldChild) && !(oldChild.nodeType === Node.ELEMENT_NODE && oldChild.tagName === "SCRIPT" && oldChild.hasAttribute("data-hmr-client")) && !(oldChild.nodeType === Node.ELEMENT_NODE && oldChild.hasAttribute && oldChild.hasAttribute("data-hmr-overlay"))) {
+        oldChild.remove();
+      }
+    });
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/domState.ts
+  var saveDOMState = (root) => {
+    const snapshot = { activeKey: null, items: [] };
+    const selector = 'input, textarea, select, option, [contenteditable="true"], details';
+    const elements = root.querySelectorAll(selector);
+    elements.forEach(function(el, idx) {
+      const entry = {
+        idx,
+        tag: el.tagName.toLowerCase()
+      };
+      const id = el.getAttribute("id");
+      const name = el.getAttribute("name");
+      if (id)
+        entry.id = id;
+      else if (name)
+        entry.name = name;
+      if (el.tagName === "INPUT") {
+        const input = el;
+        const type = input.getAttribute("type") || "text";
+        entry.type = type;
+        if (type === "checkbox" || type === "radio") {
+          entry.checked = input.checked;
+        } else {
+          entry.value = input.value;
+        }
+        if (input.selectionStart !== null && input.selectionEnd !== null) {
+          entry.selStart = input.selectionStart;
+          entry.selEnd = input.selectionEnd;
+        }
+      } else if (el.tagName === "TEXTAREA") {
+        const textarea = el;
+        entry.value = textarea.value;
+        if (textarea.selectionStart !== null && textarea.selectionEnd !== null) {
+          entry.selStart = textarea.selectionStart;
+          entry.selEnd = textarea.selectionEnd;
+        }
+      } else if (el.tagName === "SELECT") {
+        const select = el;
+        const vals = [];
+        Array.from(select.options).forEach(function(opt) {
+          if (opt.selected)
+            vals.push(opt.value);
+        });
+        entry.values = vals;
+      } else if (el.tagName === "OPTION") {
+        entry.selected = el.selected;
+      } else if (el.tagName === "DETAILS") {
+        entry.open = el.open;
+      } else if (el.getAttribute("contenteditable") === "true") {
+        entry.text = el.textContent || undefined;
+      }
+      snapshot.items.push(entry);
+    });
+    const active = document.activeElement;
+    if (active && root.contains(active)) {
+      const id = active.getAttribute("id");
+      const name = active.getAttribute("name");
+      if (id)
+        snapshot.activeKey = "id:" + id;
+      else if (name)
+        snapshot.activeKey = "name:" + name;
+      else
+        snapshot.activeKey = "idx:" + Array.prototype.indexOf.call(elements, active);
+    }
+    return snapshot;
+  };
+  var restoreDOMState = (root, snapshot) => {
+    if (!snapshot || !snapshot.items)
+      return;
+    const selector = 'input, textarea, select, option, [contenteditable="true"], details';
+    const elements = root.querySelectorAll(selector);
+    snapshot.items.forEach(function(entry) {
+      let target = null;
+      if (entry.id) {
+        target = root.querySelector("#" + CSS.escape(entry.id));
+      }
+      if (!target && entry.name) {
+        target = root.querySelector('[name="' + CSS.escape(entry.name) + '"]');
+      }
+      if (!target && elements[entry.idx]) {
+        target = elements[entry.idx];
+      }
+      if (!target)
+        return;
+      if (target.tagName === "INPUT") {
+        const input = target;
+        const type = entry.type || input.getAttribute("type") || "text";
+        if (type === "checkbox" || type === "radio") {
+          if (entry.checked !== undefined)
+            input.checked = entry.checked;
+        } else if (entry.value !== undefined) {
+          input.value = entry.value;
+        }
+        if (entry.selStart !== undefined && entry.selEnd !== undefined && input.setSelectionRange) {
+          try {
+            input.setSelectionRange(entry.selStart, entry.selEnd);
+          } catch {}
+        }
+      } else if (target.tagName === "TEXTAREA") {
+        const textarea = target;
+        if (entry.value !== undefined)
+          textarea.value = entry.value;
+        if (entry.selStart !== undefined && entry.selEnd !== undefined && textarea.setSelectionRange) {
+          try {
+            textarea.setSelectionRange(entry.selStart, entry.selEnd);
+          } catch {}
+        }
+      } else if (target.tagName === "SELECT") {
+        if (Array.isArray(entry.values)) {
+          const select = target;
+          Array.from(select.options).forEach(function(opt) {
+            opt.selected = entry.values.indexOf(opt.value) !== -1;
+          });
+        }
+      } else if (target.tagName === "OPTION") {
+        if (entry.selected !== undefined)
+          target.selected = entry.selected;
+      } else if (target.tagName === "DETAILS") {
+        if (entry.open !== undefined)
+          target.open = entry.open;
+      } else if (target.getAttribute("contenteditable") === "true") {
+        if (entry.text !== undefined)
+          target.textContent = entry.text;
+      }
+    });
+    if (snapshot.activeKey) {
+      let focusEl = null;
+      if (snapshot.activeKey.startsWith("id:")) {
+        focusEl = root.querySelector("#" + CSS.escape(snapshot.activeKey.slice(3)));
+      } else if (snapshot.activeKey.startsWith("name:")) {
+        focusEl = root.querySelector('[name="' + CSS.escape(snapshot.activeKey.slice(5)) + '"]');
+      } else if (snapshot.activeKey.startsWith("idx:")) {
+        const idx = parseInt(snapshot.activeKey.slice(4), 10);
+        if (!isNaN(idx) && elements[idx])
+          focusEl = elements[idx];
+      }
+      if (focusEl && focusEl.focus) {
+        focusEl.focus();
+      }
+    }
+  };
+  var saveFormState = () => {
+    const formState = {};
+    const forms = document.querySelectorAll("form");
+    forms.forEach(function(form, formIndex) {
+      const formId = form.id || "form-" + formIndex;
+      formState[formId] = {};
+      const inputs = form.querySelectorAll("input, textarea, select");
+      inputs.forEach(function(input) {
+        const element = input;
+        const name = element.name || element.id || "input-" + formIndex + "-" + inputs.length;
+        if (element.type === "checkbox" || element.type === "radio") {
+          formState[formId][name] = element.checked;
+        } else {
+          formState[formId][name] = element.value;
+        }
+      });
+    });
+    const standaloneInputs = document.querySelectorAll("input:not(form input), textarea:not(form textarea), select:not(form select)");
+    if (standaloneInputs.length > 0) {
+      formState["__standalone__"] = {};
+      standaloneInputs.forEach(function(input) {
+        const element = input;
+        const name = element.name || element.id || "standalone-" + standaloneInputs.length;
+        if (element.type === "checkbox" || element.type === "radio") {
+          formState["__standalone__"][name] = element.checked;
+        } else {
+          formState["__standalone__"][name] = element.value;
+        }
+      });
+    }
+    return formState;
+  };
+  var restoreFormState = (formState) => {
+    Object.keys(formState).forEach(function(formId) {
+      const isStandalone = formId === "__standalone__";
+      const form = isStandalone ? null : document.getElementById(formId) || document.querySelector("form:nth-of-type(" + (parseInt(formId.replace("form-", "")) + 1) + ")");
+      Object.keys(formState[formId]).forEach(function(name) {
+        let element = null;
+        if (isStandalone) {
+          element = document.querySelector('input[name="' + name + '"], textarea[name="' + name + '"], select[name="' + name + '"]');
+          if (!element) {
+            element = document.getElementById(name);
+          }
+        } else if (form) {
+          element = form.querySelector('[name="' + name + '"], #' + name);
+        }
+        if (element) {
+          const value = formState[formId][name];
+          if (element.type === "checkbox" || element.type === "radio") {
+            element.checked = value === true;
+          } else {
+            element.value = String(value);
+          }
+        }
+      });
+    });
+  };
+  var saveScrollState = () => {
+    return {
+      window: {
+        x: window.scrollX || window.pageXOffset,
+        y: window.scrollY || window.pageYOffset
+      }
+    };
+  };
+  var restoreScrollState = (scrollState) => {
+    if (scrollState && scrollState.window) {
+      window.scrollTo(scrollState.window.x, scrollState.window.y);
+    }
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/cssUtils.ts
+  var getCSSBaseName = (href) => {
+    const fileName = href.split("?")[0].split("/").pop() || "";
+    return fileName.split(".")[0];
+  };
+  var processCSSLinks = (headHTML) => {
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = headHTML;
+    const newStylesheets = tempDiv.querySelectorAll('link[rel="stylesheet"]');
+    const existingStylesheets = Array.from(document.head.querySelectorAll('link[rel="stylesheet"]'));
+    const newHrefs = Array.from(newStylesheets).map(function(link) {
+      const href = link.getAttribute("href") || "";
+      return getCSSBaseName(href);
+    });
+    const linksToRemove = [];
+    const linksToWaitFor = [];
+    const linksToActivate = [];
+    newStylesheets.forEach(function(newLink) {
+      const href = newLink.getAttribute("href");
+      if (!href)
+        return;
+      const baseNew = getCSSBaseName(href);
+      let existingLink = null;
+      document.head.querySelectorAll('link[rel="stylesheet"]').forEach(function(existing) {
+        const existingHref = existing.getAttribute("href") || "";
+        const baseExisting = getCSSBaseName(existingHref);
+        if (baseExisting === baseNew || baseExisting.includes(baseNew) || baseNew.includes(baseExisting)) {
+          existingLink = existing;
+        }
+      });
+      if (existingLink) {
+        const existingHrefAttr = existingLink.getAttribute("href");
+        const existingHref = existingHrefAttr ? existingHrefAttr.split("?")[0] : "";
+        const newHrefBase = href.split("?")[0];
+        if (existingHref !== newHrefBase) {
+          const newLinkElement = document.createElement("link");
+          newLinkElement.rel = "stylesheet";
+          newLinkElement.media = "print";
+          const newHref = href + (href.includes("?") ? "&" : "?") + "t=" + Date.now();
+          newLinkElement.href = newHref;
+          linksToRemove.push(existingLink);
+          linksToActivate.push(newLinkElement);
+          const loadPromise = createCSSLoadPromise(newLinkElement, newHref);
+          document.head.appendChild(newLinkElement);
+          linksToWaitFor.push(loadPromise);
+        }
+      } else {
+        const newLinkElement = document.createElement("link");
+        newLinkElement.rel = "stylesheet";
+        newLinkElement.media = "print";
+        const newHref = href + (href.includes("?") ? "&" : "?") + "t=" + Date.now();
+        newLinkElement.href = newHref;
+        linksToActivate.push(newLinkElement);
+        const loadPromise = createCSSLoadPromise(newLinkElement, newHref);
+        document.head.appendChild(newLinkElement);
+        linksToWaitFor.push(loadPromise);
+      }
+    });
+    existingStylesheets.forEach(function(existingLink) {
+      const existingHref = existingLink.getAttribute("href") || "";
+      const baseExisting = getCSSBaseName(existingHref);
+      const stillExists = newHrefs.some(function(newBase) {
+        return baseExisting === newBase || baseExisting.includes(newBase) || newBase.includes(baseExisting);
+      });
+      if (!stillExists) {
+        const wasHandled = Array.from(newStylesheets).some(function(newLink) {
+          const newHref = newLink.getAttribute("href") || "";
+          const baseNewLocal = getCSSBaseName(newHref);
+          return baseExisting === baseNewLocal || baseExisting.includes(baseNewLocal) || baseNewLocal.includes(baseExisting);
+        });
+        if (!wasHandled) {
+          linksToRemove.push(existingLink);
+        }
+      }
+    });
+    return { linksToActivate, linksToRemove, linksToWaitFor };
+  };
+  var createCSSLoadPromise = (linkElement, newHref) => {
+    return new Promise(function(resolve) {
+      let resolved = false;
+      const doResolve = function() {
+        if (resolved)
+          return;
+        resolved = true;
+        resolve();
+      };
+      const verifyCSSOM = function() {
+        try {
+          const sheets = Array.from(document.styleSheets);
+          return sheets.some(function(sheet) {
+            return sheet.href && sheet.href.includes(newHref.split("?")[0]);
+          });
+        } catch {
+          return false;
+        }
+      };
+      linkElement.onload = function() {
+        let checkCount = 0;
+        const checkCSSOM = function() {
+          checkCount++;
+          if (verifyCSSOM() || checkCount > 10) {
+            doResolve();
+          } else {
+            requestAnimationFrame(checkCSSOM);
+          }
+        };
+        requestAnimationFrame(checkCSSOM);
+      };
+      linkElement.onerror = function() {
+        setTimeout(function() {
+          doResolve();
+        }, 50);
+      };
+      setTimeout(function() {
+        if (linkElement.sheet && !resolved) {
+          doResolve();
+        }
+      }, 100);
+      setTimeout(function() {
+        if (!resolved) {
+          doResolve();
+        }
+      }, 500);
+    });
+  };
+  var waitForCSSAndUpdate = (cssResult, updateBody) => {
+    const { linksToActivate, linksToRemove, linksToWaitFor } = cssResult;
+    if (linksToWaitFor.length > 0) {
+      Promise.all(linksToWaitFor).then(function() {
+        setTimeout(function() {
+          requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+              requestAnimationFrame(function() {
+                updateBody();
+                linksToActivate.forEach(function(link) {
+                  link.media = "all";
+                });
+                requestAnimationFrame(function() {
+                  linksToRemove.forEach(function(link) {
+                    if (link.parentNode) {
+                      link.remove();
+                    }
+                  });
+                  if (hmrState.isFirstHMRUpdate) {
+                    hmrState.isFirstHMRUpdate = false;
+                  }
+                });
+              });
+            });
+          });
+        }, 50);
+      });
+    } else {
+      const doUpdate = function() {
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+              updateBody();
+              requestAnimationFrame(function() {
+                linksToRemove.forEach(function(link) {
+                  if (link.parentNode) {
+                    link.remove();
+                  }
+                });
+              });
+            });
+          });
+        });
+      };
+      if (hmrState.isFirstHMRUpdate) {
+        hmrState.isFirstHMRUpdate = false;
+        setTimeout(doUpdate, 50);
+      } else {
+        doUpdate();
+      }
+    }
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/headPatch.ts
+  var getHeadElementKey = (el) => {
+    const tag = el.tagName.toLowerCase();
+    if (tag === "title")
+      return "title";
+    if (tag === "meta" && el.hasAttribute("charset"))
+      return "meta:charset";
+    if (tag === "meta" && el.hasAttribute("name"))
+      return "meta:name:" + el.getAttribute("name");
+    if (tag === "meta" && el.hasAttribute("property"))
+      return "meta:property:" + el.getAttribute("property");
+    if (tag === "meta" && el.hasAttribute("http-equiv"))
+      return "meta:http-equiv:" + el.getAttribute("http-equiv");
+    if (tag === "link") {
+      const rel = (el.getAttribute("rel") || "").toLowerCase();
+      if (rel === "icon" || rel === "shortcut icon" || rel === "apple-touch-icon")
+        return "link:icon:" + rel;
+      if (rel === "stylesheet")
+        return null;
+      if (rel === "preconnect")
+        return "link:preconnect:" + (el.getAttribute("href") || "");
+      if (rel === "preload")
+        return "link:preload:" + (el.getAttribute("href") || "");
+      if (rel === "canonical")
+        return "link:canonical";
+      if (rel === "dns-prefetch")
+        return "link:dns-prefetch:" + (el.getAttribute("href") || "");
+    }
+    if (tag === "script" && el.hasAttribute("data-hmr-id"))
+      return "script:hmr:" + el.getAttribute("data-hmr-id");
+    if (tag === "script")
+      return null;
+    if (tag === "base")
+      return "base";
+    return null;
+  };
+  var shouldPreserveElement = (el) => {
+    if (el.hasAttribute("data-hmr-import-map"))
+      return true;
+    if (el.hasAttribute("data-hmr-client"))
+      return true;
+    if (el.hasAttribute("data-react-refresh-setup"))
+      return true;
+    const attrs = Array.from(el.attributes);
+    for (let idx = 0;idx < attrs.length; idx++) {
+      if (attrs[idx].name.startsWith("data-hmr-"))
+        return true;
+    }
+    if (el.tagName === "SCRIPT") {
+      const src = el.getAttribute("src") || "";
+      if (src.includes("htmx.min.js") || src.includes("htmx.js"))
+        return true;
+    }
+    return false;
+  };
+  var updateHeadElement = (oldEl, newEl, key) => {
+    const tag = oldEl.tagName.toLowerCase();
+    if (tag === "title") {
+      const newTitle = newEl.textContent || "";
+      if (oldEl.textContent !== newTitle) {
+        oldEl.textContent = newTitle;
+        document.title = newTitle;
+      }
+      return;
+    }
+    if (tag === "meta") {
+      const newContent = newEl.getAttribute("content");
+      const oldContent = oldEl.getAttribute("content");
+      if (oldContent !== newContent && newContent !== null) {
+        oldEl.setAttribute("content", newContent);
+      }
+      if (newEl.hasAttribute("charset")) {
+        const newCharset = newEl.getAttribute("charset");
+        if (oldEl.getAttribute("charset") !== newCharset) {
+          oldEl.setAttribute("charset", newCharset);
+        }
+      }
+      return;
+    }
+    if (tag === "link") {
+      const rel = (oldEl.getAttribute("rel") || "").toLowerCase();
+      const newHref = newEl.getAttribute("href");
+      const oldHref = oldEl.getAttribute("href");
+      if (rel === "icon" || rel === "shortcut icon" || rel === "apple-touch-icon") {
+        if (newHref && oldHref) {
+          const oldBase = oldHref.split("?")[0];
+          const newBase = newHref.split("?")[0];
+          if (oldBase !== newBase) {
+            const cacheBustedHref = newHref + (newHref.includes("?") ? "&" : "?") + "t=" + Date.now();
+            oldEl.setAttribute("href", cacheBustedHref);
+          }
+        }
+      } else if (newHref && oldHref !== newHref) {
+        oldEl.setAttribute("href", newHref);
+      }
+      const attrsToCheck = ["type", "sizes", "crossorigin", "as", "media"];
+      attrsToCheck.forEach(function(attr) {
+        const newVal = newEl.getAttribute(attr);
+        const oldVal = oldEl.getAttribute(attr);
+        if (newVal !== null && oldVal !== newVal) {
+          oldEl.setAttribute(attr, newVal);
+        } else if (newVal === null && oldVal !== null) {
+          oldEl.removeAttribute(attr);
+        }
+      });
+      return;
+    }
+    if (tag === "base") {
+      const newHref = newEl.getAttribute("href");
+      const newTarget = newEl.getAttribute("target");
+      if (newHref && oldEl.getAttribute("href") !== newHref) {
+        oldEl.setAttribute("href", newHref);
+      }
+      if (newTarget && oldEl.getAttribute("target") !== newTarget) {
+        oldEl.setAttribute("target", newTarget);
+      }
+      return;
+    }
+  };
+  var addHeadElement = (newEl, key) => {
+    const clone = newEl.cloneNode(true);
+    clone.setAttribute("data-hmr-source", "patched");
+    const tag = newEl.tagName.toLowerCase();
+    const head = document.head;
+    let insertBefore = null;
+    if (tag === "title") {
+      insertBefore = head.firstChild;
+    } else if (tag === "meta") {
+      const firstLink = head.querySelector("link");
+      const firstScript = head.querySelector("script");
+      insertBefore = firstLink || firstScript;
+    } else if (tag === "link") {
+      const firstScript = head.querySelector("script");
+      insertBefore = firstScript;
+    }
+    if (insertBefore) {
+      head.insertBefore(clone, insertBefore);
+    } else {
+      head.appendChild(clone);
+    }
+  };
+  var patchHeadInPlace = (newHeadHTML) => {
+    if (!newHeadHTML)
+      return;
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = newHeadHTML;
+    const existingMap = new Map;
+    const newMap = new Map;
+    Array.from(document.head.children).forEach(function(el) {
+      if (shouldPreserveElement(el))
+        return;
+      const key = getHeadElementKey(el);
+      if (key) {
+        existingMap.set(key, el);
+      }
+    });
+    Array.from(tempDiv.children).forEach(function(el) {
+      const key = getHeadElementKey(el);
+      if (key) {
+        newMap.set(key, el);
+      }
+    });
+    newMap.forEach(function(newEl, key) {
+      const existingEl = existingMap.get(key);
+      if (existingEl) {
+        updateHeadElement(existingEl, newEl, key);
+      } else {
+        addHeadElement(newEl, key);
+      }
+    });
+    existingMap.forEach(function(existingEl, key) {
+      if (!newMap.has(key)) {
+        if (!shouldPreserveElement(existingEl)) {
+          const tag = existingEl.tagName.toLowerCase();
+          const rel = existingEl.getAttribute("rel") || "";
+          if (tag === "link" && rel === "stylesheet")
+            return;
+          existingEl.remove();
+        }
+      }
+    });
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/handlers/html.ts
+  var handleScriptUpdate = (message) => {
+    const scriptFramework = message.data.framework;
+    const currentFw = detectCurrentFramework();
+    if (currentFw !== scriptFramework) {
+      return;
+    }
+    const scriptPath = message.data.scriptPath;
+    if (!scriptPath) {
+      console.warn("[HMR] No script path in update");
+      return;
+    }
+    const interactiveSelectors = "button, [onclick], [onchange], [oninput], details, input, select, textarea";
+    document.body.querySelectorAll(interactiveSelectors).forEach(function(el) {
+      const cloned = el.cloneNode(true);
+      if (el.parentNode) {
+        el.parentNode.replaceChild(cloned, el);
+      }
+    });
+    const counterSpan = document.querySelector("#counter");
+    if (counterSpan) {
+      window.__HMR_DOM_STATE__ = {
+        count: parseInt(counterSpan.textContent || "0", 10)
+      };
+    }
+    const cacheBustedPath = scriptPath + "?t=" + Date.now();
+    import(cacheBustedPath).then(function() {}).catch(function(err) {
+      console.error("[HMR] Script hot-reload failed, falling back to page reload:", err);
+      window.location.reload();
+    });
+  };
+  var handleHTMLUpdate = (message) => {
+    const htmlFrameworkCheck = detectCurrentFramework();
+    if (htmlFrameworkCheck !== "html") {
+      return;
+    }
+    if (window.__REACT_ROOT__) {
+      window.__REACT_ROOT__ = undefined;
+    }
+    sessionStorage.setItem("__HMR_ACTIVE__", "true");
+    const htmlDomState = saveDOMState(document.body);
+    let htmlBody = null;
+    let htmlHead = null;
+    if (typeof message.data.html === "string") {
+      htmlBody = message.data.html;
+    } else if (message.data.html && typeof message.data.html === "object") {
+      htmlBody = message.data.html.body || null;
+      htmlHead = message.data.html.head || null;
+    }
+    if (htmlBody) {
+      if (htmlHead) {
+        const doPatchHead = function() {
+          patchHeadInPlace(htmlHead);
+        };
+        if (hmrState.isFirstHMRUpdate) {
+          setTimeout(doPatchHead, 50);
+        } else {
+          doPatchHead();
+        }
+        const cssResult = processCSSLinks(htmlHead);
+        const updateBodyAfterCSS = function() {
+          updateHTMLBody(htmlBody, htmlDomState, document.body);
+        };
+        waitForCSSAndUpdate(cssResult, updateBodyAfterCSS);
+      } else {
+        const container = document.body;
+        if (container) {
+          updateHTMLBodyDirect(htmlBody, htmlDomState, container);
+          restoreDOMState(container, htmlDomState);
+        } else {
+          sessionStorage.removeItem("__HMR_ACTIVE__");
+        }
+      }
+    } else {
+      sessionStorage.removeItem("__HMR_ACTIVE__");
+    }
+  };
+  var updateHTMLBody = (htmlBody, htmlDomState, container) => {
+    if (!container) {
+      return;
+    }
+    const counterSpan = container.querySelector("#counter");
+    const counterValue = counterSpan ? parseInt(counterSpan.textContent || "0", 10) : 0;
+    const savedState = {
+      componentState: { count: counterValue },
+      forms: saveFormState(),
+      scroll: saveScrollState()
+    };
+    let body = htmlBody;
+    if (counterValue > 0) {
+      body = body.replace(new RegExp('<span id="counter">0</span>', "g"), '<span id="counter">' + counterValue + "</span>");
+    }
+    const existingScripts = collectScripts(container);
+    const hmrScript = container.querySelector("script[data-hmr-client]");
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = body;
+    const newScripts = collectScriptsFromElement(tempDiv);
+    const scriptsChanged = didScriptsChange(existingScripts, newScripts);
+    const htmlStructureChanged = didHTMLStructureChange(container, tempDiv);
+    if (!htmlStructureChanged && !scriptsChanged) {} else {
+      patchDOMInPlace(container, body);
+    }
+    if (hmrScript && !container.querySelector("script[data-hmr-client]")) {
+      container.appendChild(hmrScript);
+    }
+    requestAnimationFrame(function() {
+      restoreFormState(savedState.forms);
+      restoreScrollState(savedState.scroll);
+      const newCounterSpan = container.querySelector("#counter");
+      if (newCounterSpan && savedState.componentState.count !== undefined) {
+        newCounterSpan.textContent = String(savedState.componentState.count);
+      }
+      if (scriptsChanged || htmlStructureChanged) {
+        cloneInteractiveElements(container);
+        window.__HMR_DOM_STATE__ = {
+          count: savedState.componentState.count || 0
+        };
+        reExecuteScripts(container, newScripts);
+      }
+    });
+    sessionStorage.removeItem("__HMR_ACTIVE__");
+  };
+  var updateHTMLBodyDirect = (htmlBody, htmlDomState, container) => {
+    const counterSpan = container.querySelector("#counter");
+    const counterValue = counterSpan ? parseInt(counterSpan.textContent || "0", 10) : 0;
+    const savedState = {
+      componentState: { count: counterValue },
+      forms: saveFormState(),
+      scroll: saveScrollState()
+    };
+    let body = htmlBody;
+    if (counterValue > 0) {
+      body = body.replace(new RegExp('<span id="counter">0</span>', "g"), '<span id="counter">' + counterValue + "</span>");
+    }
+    const existingScripts = collectScripts(container);
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = body;
+    const newScripts = collectScriptsFromElement(tempDiv);
+    const scriptsChanged = didScriptsChange(existingScripts, newScripts);
+    const hmrScript = container.querySelector("script[data-hmr-client]");
+    patchDOMInPlace(container, body);
+    if (hmrScript && !container.querySelector("script[data-hmr-client]")) {
+      container.appendChild(hmrScript);
+    }
+    requestAnimationFrame(function() {
+      restoreFormState(savedState.forms);
+      restoreScrollState(savedState.scroll);
+      const newCounterSpan = container.querySelector("#counter");
+      if (newCounterSpan && savedState.componentState.count !== undefined) {
+        newCounterSpan.textContent = String(savedState.componentState.count);
+      }
+      container.querySelectorAll("[data-hmr-listeners-attached]").forEach(function(el) {
+        const cloned = el.cloneNode(true);
+        if (el.parentNode) {
+          el.parentNode.replaceChild(cloned, el);
+        }
+        cloned.removeAttribute("data-hmr-listeners-attached");
+      });
+      removeOldScripts(container);
+      newScripts.forEach(function(scriptInfo) {
+        const newScript = document.createElement("script");
+        const separator = scriptInfo.src.includes("?") ? "&" : "?";
+        newScript.src = scriptInfo.src + separator + "t=" + Date.now();
+        newScript.type = scriptInfo.type;
+        container.appendChild(newScript);
+      });
+      const inlineScripts = container.querySelectorAll("script:not([src])");
+      inlineScripts.forEach(function(script) {
+        if (!script.hasAttribute("data-hmr-client")) {
+          const newScript = document.createElement("script");
+          newScript.textContent = script.textContent || "";
+          newScript.type = script.type || "text/javascript";
+          if (script.parentNode) {
+            script.parentNode.replaceChild(newScript, script);
+          }
+        }
+      });
+    });
+    sessionStorage.removeItem("__HMR_ACTIVE__");
+  };
+  var collectScripts = (container) => {
+    return Array.from(container.querySelectorAll("script[src]")).map(function(script) {
+      return {
+        src: script.getAttribute("src") || "",
+        type: script.getAttribute("type") || "text/javascript"
+      };
+    });
+  };
+  var collectScriptsFromElement = (el) => {
+    return Array.from(el.querySelectorAll("script[src]")).map(function(script) {
+      return {
+        src: script.getAttribute("src") || "",
+        type: script.getAttribute("type") || "text/javascript"
+      };
+    });
+  };
+  var didScriptsChange = (oldScripts, newScripts) => {
+    return oldScripts.length !== newScripts.length || oldScripts.some(function(oldScript, idx) {
+      const oldSrcBase = oldScript.src.split("?")[0].split("&")[0];
+      const newScript = newScripts[idx];
+      if (!newScript)
+        return true;
+      const newSrcBase = newScript.src.split("?")[0].split("&")[0];
+      return oldSrcBase !== newSrcBase;
+    });
+  };
+  var normalizeHTMLForComparison = (element) => {
+    const clone = element.cloneNode(true);
+    const scripts = clone.querySelectorAll("script");
+    scripts.forEach(function(script) {
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+    });
+    const allElements = clone.querySelectorAll("*");
+    allElements.forEach(function(el) {
+      el.removeAttribute("data-hmr-listeners-attached");
+    });
+    if (clone.removeAttribute) {
+      clone.removeAttribute("data-hmr-listeners-attached");
+    }
+    return clone.innerHTML;
+  };
+  var didHTMLStructureChange = (container, tempDiv) => {
+    return normalizeHTMLForComparison(container) !== normalizeHTMLForComparison(tempDiv);
+  };
+  var cloneInteractiveElements = (container) => {
+    const interactiveSelectors = 'button, [onclick], [onchange], [oninput], [onsubmit], details, input[type="button"], input[type="submit"], input[type="reset"]';
+    container.querySelectorAll(interactiveSelectors).forEach(function(el) {
+      const cloned = el.cloneNode(true);
+      if (el.parentNode) {
+        el.parentNode.replaceChild(cloned, el);
+      }
+    });
+  };
+  var removeOldScripts = (container) => {
+    const scriptsInNewHTML = container.querySelectorAll("script[src]");
+    scriptsInNewHTML.forEach(function(script) {
+      if (!script.hasAttribute("data-hmr-client")) {
+        script.remove();
+      }
+    });
+  };
+  var reExecuteScripts = (container, newScripts) => {
+    removeOldScripts(container);
+    newScripts.forEach(function(scriptInfo) {
+      const newScript = document.createElement("script");
+      const separator = scriptInfo.src.includes("?") ? "&" : "?";
+      newScript.src = scriptInfo.src + separator + "t=" + Date.now();
+      newScript.type = scriptInfo.type;
+      container.appendChild(newScript);
+    });
+    const inlineScripts = container.querySelectorAll("script:not([src])");
+    inlineScripts.forEach(function(script) {
+      if (!script.hasAttribute("data-hmr-client")) {
+        const newScript = document.createElement("script");
+        newScript.textContent = script.textContent || "";
+        newScript.type = script.type || "text/javascript";
+        if (script.parentNode) {
+          script.parentNode.replaceChild(newScript, script);
+        }
+      }
+    });
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/handlers/htmx.ts
+  var handleHTMXUpdate = (message) => {
+    const htmxFrameworkCheck = detectCurrentFramework();
+    if (htmxFrameworkCheck !== "htmx")
+      return;
+    if (window.__REACT_ROOT__) {
+      window.__REACT_ROOT__ = undefined;
+    }
+    sessionStorage.setItem("__HMR_ACTIVE__", "true");
+    const htmxDomState = saveDOMState(document.body);
+    let htmxBody = null;
+    let htmxHead = null;
+    if (typeof message.data.html === "string") {
+      htmxBody = message.data.html;
+    } else if (message.data.html && typeof message.data.html === "object") {
+      htmxBody = message.data.html.body || null;
+      htmxHead = message.data.html.head || null;
+    }
+    if (htmxBody) {
+      const capturedBody = htmxBody;
+      const updateHTMXBodyAfterCSS = function() {
+        updateHTMXBody(capturedBody, htmxDomState, document.body);
+      };
+      if (htmxHead) {
+        const doPatchHead = function() {
+          patchHeadInPlace(htmxHead);
+        };
+        if (hmrState.isFirstHMRUpdate) {
+          setTimeout(doPatchHead, 50);
+        } else {
+          doPatchHead();
+        }
+        const cssResult = processCSSLinks(htmxHead);
+        waitForCSSAndUpdate(cssResult, updateHTMXBodyAfterCSS);
+      } else {
+        updateHTMXBodyAfterCSS();
+      }
+    } else {
+      sessionStorage.removeItem("__HMR_ACTIVE__");
+    }
+  };
+  var updateHTMXBody = (htmxBody, htmxDomState, container) => {
+    if (!container)
+      return;
+    const countSpan = container.querySelector("#count");
+    const countValue = countSpan ? parseInt(countSpan.textContent || "0", 10) : 0;
+    const savedState = {
+      componentState: { count: countValue },
+      forms: saveFormState(),
+      scroll: saveScrollState()
+    };
+    const existingScripts = collectScripts2(container);
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = htmxBody;
+    if (savedState.componentState.count !== undefined) {
+      const newCounterSpan = tempDiv.querySelector("#count");
+      if (newCounterSpan) {
+        newCounterSpan.textContent = String(savedState.componentState.count);
+      }
+    }
+    const patchedBody = tempDiv.innerHTML;
+    const newScripts = collectScriptsFromElement2(tempDiv);
+    const scriptsChanged = didScriptsChange2(existingScripts, newScripts);
+    const htmlStructureChanged = didHTMLStructureChange2(container, tempDiv);
+    const hmrScript = container.querySelector("script[data-hmr-client]");
+    patchDOMInPlace(container, patchedBody);
+    if (hmrScript && !container.querySelector("script[data-hmr-client]")) {
+      container.appendChild(hmrScript);
+    }
+    requestAnimationFrame(function() {
+      restoreFormState(savedState.forms);
+      restoreScrollState(savedState.scroll);
+      const newCountSpan = container.querySelector("#count");
+      if (newCountSpan && savedState.componentState.count !== undefined) {
+        newCountSpan.textContent = String(savedState.componentState.count);
+      }
+      restoreDOMState(container, htmxDomState);
+      if (scriptsChanged || htmlStructureChanged) {
+        container.querySelectorAll("[data-hmr-listeners-attached]").forEach(function(el) {
+          const cloned = el.cloneNode(true);
+          if (el.parentNode) {
+            el.parentNode.replaceChild(cloned, el);
+          }
+          cloned.removeAttribute("data-hmr-listeners-attached");
+        });
+        const scriptsInNewHTML = container.querySelectorAll("script[src]");
+        scriptsInNewHTML.forEach(function(script) {
+          if (!script.hasAttribute("data-hmr-client")) {
+            script.remove();
+          }
+        });
+        newScripts.forEach(function(scriptInfo) {
+          const newScript = document.createElement("script");
+          const separator = scriptInfo.src.includes("?") ? "&" : "?";
+          newScript.src = scriptInfo.src + separator + "t=" + Date.now();
+          newScript.type = scriptInfo.type;
+          container.appendChild(newScript);
+        });
+        const inlineScripts = container.querySelectorAll("script:not([src])");
+        inlineScripts.forEach(function(script) {
+          if (!script.hasAttribute("data-hmr-client")) {
+            const newScript = document.createElement("script");
+            newScript.textContent = script.textContent || "";
+            newScript.type = script.type || "text/javascript";
+            if (script.parentNode) {
+              script.parentNode.replaceChild(newScript, script);
+            }
+          }
+        });
+      }
+      if (window.htmx) {
+        window.htmx.process(container);
+      }
+    });
+    sessionStorage.removeItem("__HMR_ACTIVE__");
+  };
+  var collectScripts2 = (container) => {
+    return Array.from(container.querySelectorAll("script[src]")).map(function(script) {
+      return {
+        src: script.getAttribute("src") || "",
+        type: script.getAttribute("type") || "text/javascript"
+      };
+    });
+  };
+  var collectScriptsFromElement2 = (el) => {
+    return Array.from(el.querySelectorAll("script[src]")).map(function(script) {
+      return {
+        src: script.getAttribute("src") || "",
+        type: script.getAttribute("type") || "text/javascript"
+      };
+    });
+  };
+  var didScriptsChange2 = (oldScripts, newScripts) => {
+    return oldScripts.length !== newScripts.length || oldScripts.some(function(oldScript, idx) {
+      const oldSrcBase = oldScript.src.split("?")[0].split("&")[0];
+      const newScript = newScripts[idx];
+      if (!newScript)
+        return true;
+      const newSrcBase = newScript.src.split("?")[0].split("&")[0];
+      return oldSrcBase !== newSrcBase;
+    });
+  };
+  var normalizeHTMLForComparison2 = (element) => {
+    const clone = element.cloneNode(true);
+    const scripts = clone.querySelectorAll("script");
+    scripts.forEach(function(script) {
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+    });
+    const allElements = clone.querySelectorAll("*");
+    allElements.forEach(function(el) {
+      el.removeAttribute("data-hmr-listeners-attached");
+    });
+    if (clone.removeAttribute) {
+      clone.removeAttribute("data-hmr-listeners-attached");
+    }
+    return clone.innerHTML;
+  };
+  var didHTMLStructureChange2 = (container, tempDiv) => {
+    return normalizeHTMLForComparison2(container) !== normalizeHTMLForComparison2(tempDiv);
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/handlers/svelte.ts
+  var swapStylesheet = (cssUrl, cssBaseName, framework) => {
+    let existingLink = null;
+    document.querySelectorAll('link[rel="stylesheet"]').forEach(function(link) {
+      const href = link.getAttribute("href") || "";
+      if (href.includes(cssBaseName) || href.includes(framework)) {
+        existingLink = link;
+      }
+    });
+    if (existingLink) {
+      const capturedExisting = existingLink;
+      const newLink = document.createElement("link");
+      newLink.rel = "stylesheet";
+      newLink.href = cssUrl + "?t=" + Date.now();
+      newLink.onload = function() {
+        if (capturedExisting && capturedExisting.parentNode) {
+          capturedExisting.remove();
+        }
+      };
+      document.head.appendChild(newLink);
+    }
+  };
+  var handleSvelteUpdate = (message) => {
+    const svelteFrameworkCheck = detectCurrentFramework();
+    if (svelteFrameworkCheck !== "svelte")
+      return;
+    if (message.data.updateType === "css-only" && message.data.cssUrl) {
+      swapStylesheet(message.data.cssUrl, message.data.cssBaseName || "", "svelte");
+      return;
+    }
+    const domState = saveDOMState(document.body);
+    const scrollState = saveScrollState();
+    const preservedState = {};
+    const countButton = document.querySelector("button");
+    if (countButton && countButton.textContent) {
+      const countMatch = countButton.textContent.match(/count is (\d+)/i);
+      if (countMatch) {
+        preservedState.initialCount = parseInt(countMatch[1], 10);
+      }
+    }
+    window.__HMR_PRESERVED_STATE__ = preservedState;
+    try {
+      sessionStorage.setItem("__SVELTE_HMR_STATE__", JSON.stringify(preservedState));
+    } catch (_err) {}
+    if (message.data.cssUrl) {
+      swapStylesheet(message.data.cssUrl, message.data.cssBaseName || "", "svelte");
+    }
+    const indexPath = findIndexPath(message.data.manifest, message.data.sourceFile, "svelte");
+    if (!indexPath) {
+      console.warn("[HMR] Svelte index path not found, reloading");
+      window.location.reload();
+      return;
+    }
+    const modulePath = indexPath + "?t=" + Date.now();
+    import(modulePath).then(function() {
+      restoreDOMState(document.body, domState);
+      restoreScrollState(scrollState);
+    }).catch(function(err) {
+      console.warn("[HMR] Svelte import failed, reloading:", err);
+      window.location.reload();
+    });
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/handlers/vue.ts
+  var extractChildComponentState = (instance, state) => {
+    if (!instance || !instance.subTree)
+      return;
+    const walkVNode = (vnode) => {
+      if (!vnode)
+        return;
+      if (vnode.component && vnode.component.setupState) {
+        const childState = vnode.component.setupState;
+        const keys = Object.keys(childState);
+        for (let idx = 0;idx < keys.length; idx++) {
+          const key = keys[idx];
+          const value = childState[key];
+          if (value && typeof value === "object" && "value" in value) {
+            state[key] = value.value;
+          } else if (typeof value !== "function") {
+            state[key] = value;
+          }
+        }
+      }
+      if (vnode.children && Array.isArray(vnode.children)) {
+        for (let jdx = 0;jdx < vnode.children.length; jdx++) {
+          walkVNode(vnode.children[jdx]);
+        }
+      }
+      if (vnode.component && vnode.component.subTree) {
+        walkVNode(vnode.component.subTree);
+      }
+    };
+    walkVNode(instance.subTree);
+  };
+  var handleVueUpdate = (message) => {
+    const vueFrameworkCheck = detectCurrentFramework();
+    if (vueFrameworkCheck !== "vue")
+      return;
+    if (message.data.updateType === "css-only" && message.data.cssUrl) {
+      const cssBaseName = message.data.cssBaseName || "";
+      let existingLink = null;
+      document.querySelectorAll('link[rel="stylesheet"]').forEach(function(link) {
+        const href = link.getAttribute("href") || "";
+        if (href.includes(cssBaseName) || href.includes("vue")) {
+          existingLink = link;
+        }
+      });
+      if (existingLink) {
+        const capturedExisting = existingLink;
+        const newLink = document.createElement("link");
+        newLink.rel = "stylesheet";
+        newLink.href = message.data.cssUrl + "?t=" + Date.now();
+        newLink.onload = function() {
+          if (capturedExisting && capturedExisting.parentNode) {
+            capturedExisting.remove();
+          }
+        };
+        document.head.appendChild(newLink);
+      }
+      return;
+    }
+    sessionStorage.setItem("__HMR_ACTIVE__", "true");
+    const vueRoot = document.getElementById("root");
+    const vueDomState = vueRoot ? saveDOMState(vueRoot) : null;
+    const vuePreservedState = {};
+    if (window.__VUE_APP__ && window.__VUE_APP__._instance) {
+      const instance = window.__VUE_APP__._instance;
+      if (instance.setupState) {
+        const setupKeys = Object.keys(instance.setupState);
+        for (let idx = 0;idx < setupKeys.length; idx++) {
+          const key = setupKeys[idx];
+          const value = instance.setupState[key];
+          if (value && typeof value === "object" && "value" in value) {
+            vuePreservedState[key] = value.value;
+          } else if (typeof value !== "function") {
+            vuePreservedState[key] = value;
+          }
+        }
+      }
+      extractChildComponentState(instance, vuePreservedState);
+    }
+    if (Object.keys(vuePreservedState).length === 0) {
+      const countButton = document.querySelector("button");
+      if (countButton && countButton.textContent) {
+        const countMatch = countButton.textContent.match(/count is (\d+)/i);
+        if (countMatch) {
+          vuePreservedState.initialCount = parseInt(countMatch[1], 10);
+        }
+      }
+    }
+    if (vuePreservedState.count !== undefined && vuePreservedState.initialCount === undefined) {
+      vuePreservedState.initialCount = vuePreservedState.count;
+    }
+    try {
+      sessionStorage.setItem("__VUE_HMR_STATE__", JSON.stringify(vuePreservedState));
+    } catch (_err) {}
+    window.__HMR_PRESERVED_STATE__ = vuePreservedState;
+    if (message.data.cssUrl) {
+      const vueCssBaseName = message.data.cssBaseName || "";
+      let vueExistingLink = null;
+      document.querySelectorAll('link[rel="stylesheet"]').forEach(function(link) {
+        const href = link.getAttribute("href") || "";
+        if (href.includes(vueCssBaseName) || href.includes("vue")) {
+          vueExistingLink = link;
+        }
+      });
+      if (vueExistingLink) {
+        const capturedVueLink = vueExistingLink;
+        const vueCssLink = document.createElement("link");
+        vueCssLink.rel = "stylesheet";
+        vueCssLink.href = message.data.cssUrl + "?t=" + Date.now();
+        vueCssLink.onload = function() {
+          if (capturedVueLink && capturedVueLink.parentNode) {
+            capturedVueLink.remove();
+          }
+        };
+        document.head.appendChild(vueCssLink);
+      }
+    }
+    if (window.__VUE_APP__) {
+      window.__VUE_APP__.unmount();
+      window.__VUE_APP__ = null;
+    }
+    const newHTML = message.data.html;
+    if (!newHTML) {
+      window.location.reload();
+      return;
+    }
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = newHTML;
+    const newRootDiv = tempDiv.querySelector("#root");
+    let innerContent = newRootDiv ? newRootDiv.innerHTML : newHTML;
+    if (vuePreservedState.initialCount !== undefined) {
+      innerContent = innerContent.replace(/count is 0/g, "count is " + vuePreservedState.initialCount);
+    }
+    if (vueRoot) {
+      vueRoot.innerHTML = innerContent;
+    }
+    const indexPath = findIndexPath(message.data.manifest, message.data.sourceFile, "vue");
+    if (!indexPath) {
+      console.warn("[HMR] Vue index path not found, reloading");
+      window.location.reload();
+      return;
+    }
+    const modulePath = indexPath + "?t=" + Date.now();
+    import(modulePath).then(function() {
+      if (vueRoot && vueDomState) {
+        restoreDOMState(vueRoot, vueDomState);
+      }
+      sessionStorage.removeItem("__HMR_ACTIVE__");
+    }).catch(function(err) {
+      console.warn("[HMR] Vue import failed:", err);
+      sessionStorage.removeItem("__HMR_ACTIVE__");
+      window.location.reload();
+    });
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/handlers/rebuild.ts
+  var handleManifest = (message) => {
+    window.__HMR_MANIFEST__ = message.data.manifest || message.data;
+    if (message.data.serverVersions) {
+      window.__HMR_SERVER_VERSIONS__ = message.data.serverVersions;
+    }
+    if (!window.__HMR_MODULE_VERSIONS__) {
+      window.__HMR_MODULE_VERSIONS__ = {};
+    }
+    window.__HMR_MODULE_UPDATES__ = [];
+  };
+  var handleRebuildComplete = (message) => {
+    if (!isRuntimeErrorOverlay()) {
+      hideErrorOverlay();
+    }
+    if (window.__HMR_MANIFEST__) {
+      window.__HMR_MANIFEST__ = message.data.manifest;
+    }
+    if (message.data.affectedFrameworks && !message.data.affectedFrameworks.includes("react") && !message.data.affectedFrameworks.includes("html") && !message.data.affectedFrameworks.includes("htmx") && !message.data.affectedFrameworks.includes("vue") && !message.data.affectedFrameworks.includes("svelte")) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("_cb", Date.now().toString());
+      window.location.href = url.toString();
+    }
+  };
+  var handleModuleUpdate = (message) => {
+    const hasHMRHandler = message.data.framework === "react" || message.data.framework === "vue" || message.data.framework === "svelte" || message.data.framework === "html" || message.data.framework === "htmx";
+    if (hasHMRHandler) {
+      if (message.data.serverVersions) {
+        const serverVersions = window.__HMR_SERVER_VERSIONS__ || {};
+        for (const key in message.data.serverVersions) {
+          if (Object.prototype.hasOwnProperty.call(message.data.serverVersions, key)) {
+            serverVersions[key] = message.data.serverVersions[key];
+          }
+        }
+        window.__HMR_SERVER_VERSIONS__ = serverVersions;
+      }
+      if (message.data.moduleVersions) {
+        const moduleVersions = window.__HMR_MODULE_VERSIONS__ || {};
+        for (const key in message.data.moduleVersions) {
+          if (Object.prototype.hasOwnProperty.call(message.data.moduleVersions, key)) {
+            moduleVersions[key] = message.data.moduleVersions[key];
+          }
+        }
+        window.__HMR_MODULE_VERSIONS__ = moduleVersions;
+      }
+      if (message.data.manifest) {
+        const manifest = window.__HMR_MANIFEST__ || {};
+        for (const key in message.data.manifest) {
+          if (Object.prototype.hasOwnProperty.call(message.data.manifest, key)) {
+            manifest[key] = message.data.manifest[key];
+          }
+        }
+        window.__HMR_MANIFEST__ = manifest;
+      }
+      if (!window.__HMR_MODULE_UPDATES__) {
+        window.__HMR_MODULE_UPDATES__ = [];
+      }
+      window.__HMR_MODULE_UPDATES__.push(message.data);
+      return;
+    }
+    window.location.reload();
+  };
+  var handleRebuildError = (message) => {
+    const errData = message.data || {};
+    showErrorOverlay({
+      column: errData.column,
+      file: errData.file,
+      framework: errData.framework || errData.affectedFrameworks && errData.affectedFrameworks[0],
+      line: errData.line,
+      lineText: errData.lineText,
+      message: errData.error || "Build failed"
+    });
+  };
+  var handleFullReload = () => {
+    setTimeout(function() {
+      window.location.reload();
+    }, 200);
+  };
+
+  // node_modules/@absolutejs/absolute/dist/dev/client/hmrClient.ts
+  if (typeof window !== "undefined") {
+    if (!window.__HMR_MANIFEST__) {
+      window.__HMR_MANIFEST__ = {};
+    }
+    if (!window.__HMR_MODULE_UPDATES__) {
+      window.__HMR_MODULE_UPDATES__ = [];
+    }
+    if (!window.__HMR_MODULE_VERSIONS__) {
+      window.__HMR_MODULE_VERSIONS__ = {};
+    }
+    if (!window.__HMR_SERVER_VERSIONS__) {
+      window.__HMR_SERVER_VERSIONS__ = {};
+    }
+  }
+  window.addEventListener("error", function(evt) {
+    if (!evt.error)
+      return;
+    showErrorOverlay({
+      framework: detectCurrentFramework() || undefined,
+      kind: "runtime",
+      message: evt.error instanceof Error ? evt.error.stack || evt.error.message : String(evt.error)
+    });
+  });
+  window.addEventListener("unhandledrejection", function(evt) {
+    if (!evt.reason)
+      return;
+    showErrorOverlay({
+      framework: detectCurrentFramework() || undefined,
+      kind: "runtime",
+      message: evt.reason instanceof Error ? evt.reason.stack || evt.reason.message : String(evt.reason)
+    });
+  });
+  if (!(window.__HMR_WS__ && window.__HMR_WS__.readyState === WebSocket.OPEN)) {
+    const wsHost = location.hostname;
+    const wsPort = location.port || (location.protocol === "https:" ? "443" : "80");
+    const wsProtocol = location.protocol === "https:" ? "wss" : "ws";
+    const wsUrl = wsProtocol + "://" + wsHost + ":" + wsPort + "/hmr";
+    const wsc = new WebSocket(wsUrl);
+    window.__HMR_WS__ = wsc;
+    wsc.onopen = function() {
+      hmrState.isConnected = true;
+      sessionStorage.setItem("__HMR_CONNECTED__", "true");
+      const currentFramework = detectCurrentFramework();
+      wsc.send(JSON.stringify({
+        framework: currentFramework,
+        type: "ready"
+      }));
+      if (hmrState.reconnectTimeout) {
+        clearTimeout(hmrState.reconnectTimeout);
+        hmrState.reconnectTimeout = null;
+      }
+      hmrState.pingInterval = setInterval(function() {
+        if (wsc.readyState === WebSocket.OPEN && hmrState.isConnected) {
+          wsc.send(JSON.stringify({ type: "ping" }));
+        }
+      }, 30000);
+    };
+    wsc.onmessage = function(event) {
+      try {
+        const message = JSON.parse(event.data);
+        if (message.type === "react-update" || message.type === "html-update" || message.type === "htmx-update" || message.type === "vue-update" || message.type === "svelte-update" || message.type === "module-update" || message.type === "rebuild-start") {
+          hmrState.isHMRUpdating = true;
+          setTimeout(function() {
+            hmrState.isHMRUpdating = false;
+          }, 2000);
+        }
+        switch (message.type) {
+          case "manifest":
+            handleManifest(message);
+            break;
+          case "rebuild-start":
+            break;
+          case "rebuild-complete":
+            handleRebuildComplete(message);
+            break;
+          case "framework-update":
+            break;
+          case "module-update":
+            hideErrorOverlay();
+            handleModuleUpdate(message);
+            break;
+          case "react-update":
+            handleReactUpdate(message);
+            break;
+          case "script-update":
+            hideErrorOverlay();
+            handleScriptUpdate(message);
+            break;
+          case "html-update":
+            hideErrorOverlay();
+            handleHTMLUpdate(message);
+            break;
+          case "htmx-update":
+            hideErrorOverlay();
+            handleHTMXUpdate(message);
+            break;
+          case "svelte-update":
+            hideErrorOverlay();
+            handleSvelteUpdate(message);
+            break;
+          case "vue-update":
+            hideErrorOverlay();
+            handleVueUpdate(message);
+            break;
+          case "rebuild-error":
+            handleRebuildError(message);
+            break;
+          case "full-reload":
+            handleFullReload();
+            break;
+          case "pong":
+            break;
+          case "connected":
+            break;
+          default:
+            break;
+        }
+      } catch {}
+    };
+    wsc.onclose = function(event) {
+      hmrState.isConnected = false;
+      if (hmrState.pingInterval) {
+        clearInterval(hmrState.pingInterval);
+        hmrState.pingInterval = null;
+      }
+      if (event.code !== 1000) {
+        let attempts = 0;
+        hmrState.reconnectTimeout = setTimeout(function pollServer() {
+          attempts++;
+          if (attempts > 60)
+            return;
+          fetch("/hmr-status", { cache: "no-store" }).then(function(res) {
+            if (res.ok) {
+              window.location.reload();
+            } else {
+              hmrState.reconnectTimeout = setTimeout(pollServer, 300);
+            }
+          }).catch(function() {
+            hmrState.reconnectTimeout = setTimeout(pollServer, 300);
+          });
+        }, 500);
+      }
+    };
+    wsc.onerror = function() {
+      hmrState.isConnected = false;
+    };
+    window.addEventListener("beforeunload", function() {
+      if (hmrState.isHMRUpdating) {
+        if (hmrState.pingInterval)
+          clearInterval(hmrState.pingInterval);
+        if (hmrState.reconnectTimeout)
+          clearTimeout(hmrState.reconnectTimeout);
+        return;
+      }
+      if (hmrState.pingInterval)
+        clearInterval(hmrState.pingInterval);
+      if (hmrState.reconnectTimeout)
+        clearTimeout(hmrState.reconnectTimeout);
+    });
+  }
+})();
+</script></body>
+</html>

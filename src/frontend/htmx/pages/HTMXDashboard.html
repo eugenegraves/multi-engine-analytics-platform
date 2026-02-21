@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Analytics - HTMX</title>
+		<meta
+			name="description"
+			content="HTMX + SSE Real-Time Analytics Dashboard"
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/assets/ico/favicon.ico" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300..800&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			type="text/css"
+			href="../styles/htmx-dashboard.css"
+		/>
+		<script src="/assets/js/htmx.min.js"></script>
+		<script>
+			/**
+			 * HTMX SSE Extension (vendored, simplified)
+			 * Provides sse-connect and sse-swap attributes for HTMX
+			 */
+			(function () {
+				var htmx = window.htmx;
+				if (!htmx) return;
+
+				htmx.defineExtension('sse', {
+					onEvent: function (name, evt) {
+						var parent = evt.target || evt.detail.elt;
+						switch (name) {
+							case 'htmx:beforeCleanupElement':
+								var source = parent.sseEventSource;
+								if (source) {
+									source.close();
+								}
+								return;
+						}
+					},
+
+					init: function (api) {
+						document
+							.querySelectorAll('[sse-connect]')
+							.forEach(function (el) {
+								ensureEventSource(el, api);
+							});
+					},
+
+					transformResponse: function (text) {
+						return text;
+					}
+				});
+
+				function ensureEventSource(el, api) {
+					if (el.sseEventSource) return;
+
+					var url = el.getAttribute('sse-connect');
+					if (!url) return;
+
+					var source = new EventSource(url);
+					el.sseEventSource = source;
+
+					var swapElements = el.querySelectorAll('[sse-swap]');
+					swapElements.forEach(function (swapEl) {
+						var eventName = swapEl.getAttribute('sse-swap');
+						source.addEventListener(eventName, function (event) {
+							var target = api.getTarget(swapEl) || swapEl;
+							api.swap(target, event.data, {
+								swapStyle:
+									swapEl.getAttribute('hx-swap') ||
+									'innerHTML'
+							});
+							htmx.trigger(swapEl, 'htmx:sseMessage', {
+								data: event.data
+							});
+						});
+					});
+
+					source.onerror = function () {
+						if (source.readyState === EventSource.CLOSED) {
+							setTimeout(function () {
+								ensureEventSource(el, api);
+							}, 2000);
+						}
+					};
+
+					el.addEventListener(
+						'htmx:beforeCleanupElement',
+						function () {
+							source.close();
+						}
+					);
+				}
+			})();
+		</script>
+	</head>
+	<body>
+		<header class="dashboard-header">
+			<a href="/">AbsoluteJS</a>
+			<nav>
+				<a href="/dashboard/react">React</a>
+				<a href="/dashboard/vue">Vue</a>
+				<a href="/dashboard/svelte">Svelte</a>
+				<a class="active" href="/dashboard/server">HTMX</a>
+			</nav>
+		</header>
+
+		<div
+			class="dashboard-layout"
+			hx-ext="sse"
+			sse-connect="/api/metrics/stream"
+		>
+			<div class="dashboard-card dashboard-full-width">
+				<div
+					style="
+						display: flex;
+						justify-content: space-between;
+						align-items: center;
+					"
+				>
+					<span class="engine-label htmx">HTMX + SSE</span>
+					<div class="connection-status">
+						<span class="dot connected" id="status-dot"></span>
+						<span id="status-text">connected</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="dashboard-card dashboard-full-width">
+				<h3>Metrics</h3>
+				<div
+					class="readout-grid"
+					sse-swap="metrics"
+					hx-swap="innerHTML"
+				>
+					<div class="metric-readout">
+						<span class="value" style="color: #6ea8fe">--</span>
+						<span class="unit">%</span>
+						<span class="label">CPU</span>
+					</div>
+					<div class="metric-readout">
+						<span class="value" style="color: #63e6be">--</span>
+						<span class="unit">MB</span>
+						<span class="label">Memory</span>
+					</div>
+					<div class="metric-readout">
+						<span class="value" style="color: #ffd43b">--</span>
+						<span class="unit">req/s</span>
+						<span class="label">Throughput</span>
+					</div>
+					<div class="metric-readout">
+						<span class="value" style="color: #ff79c6">--</span>
+						<span class="unit"></span>
+						<span class="label">Users</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="dashboard-card">
+				<h3>CPU Usage</h3>
+				<div class="chart-container" id="chart-cpu"></div>
+			</div>
+
+			<div class="dashboard-card">
+				<h3>Memory</h3>
+				<div class="chart-container" id="chart-memory"></div>
+			</div>
+
+			<div class="dashboard-card">
+				<h3>Throughput</h3>
+				<div class="chart-container" id="chart-throughput"></div>
+			</div>
+
+			<div class="dashboard-card">
+				<h3>Active Users</h3>
+				<div class="chart-container" id="chart-activeUsers"></div>
+			</div>
+
+			<div class="dashboard-card dashboard-full-width">
+				<h3>Stress Controls</h3>
+				<div class="stress-controls">
+					<label for="rate-slider">Sample Rate</label>
+					<input
+						id="rate-slider"
+						type="range"
+						min="1"
+						max="30"
+						value="2"
+						step="1"
+					/>
+					<span class="rate-display" id="rate-display">2/sec</span>
+					<button type="button" id="btn-pause">Pause</button>
+					<button type="button" id="btn-reset">Reset</button>
+					<button type="button" id="btn-cpu">CPU Load</button>
+				</div>
+			</div>
+
+			<div class="dashboard-card dashboard-full-width">
+				<h3>Performance</h3>
+				<div class="perf-panel">
+					<div class="perf-item">
+						<div class="perf-label">FPS</div>
+						<div class="perf-value" id="perf-fps">0</div>
+					</div>
+					<div class="perf-item">
+						<div class="perf-label">Render</div>
+						<div class="perf-value" id="perf-render">0.00 ms</div>
+					</div>
+					<div class="perf-item">
+						<div class="perf-label">Memory</div>
+						<div class="perf-value" id="perf-memory">0.0 MB</div>
+					</div>
+					<div class="perf-item">
+						<div class="perf-label">Latency</div>
+						<div class="perf-value" id="perf-latency">0 ms</div>
+					</div>
+					<div class="perf-item">
+						<div class="perf-label">Bundle</div>
+						<div class="perf-value" id="perf-bundle">--</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="../../html/scripts/htmx-dashboard.ts"></script>
+	</body>
+</html>
